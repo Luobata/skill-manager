@@ -1,0 +1,28 @@
+[package]
+name = "skillmesh"
+version = "0.1.0"
+description = "Local-first multi-agent skill control plane"
+authors = ["SkillMesh contributors"]
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "skillmesh_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+blake3 = "1"
+notify = "8.2.0"
+rusqlite = { version = "0.40.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+wait-timeout = "0.2.1"
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"

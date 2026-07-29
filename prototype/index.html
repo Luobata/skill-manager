@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>SkillMesh — Multi-agent skill manager</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+      <symbol id="i-source" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.5 7.5 11 16M17.5 7.5 13 16"/></symbol>
+      <symbol id="i-agent" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9h.01M16 9h.01M9 13h6"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.96 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.08A1.7 1.7 0 0 0 4.6 8.96a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.96 4.6 1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15.04 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M7 12h10"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6.1 9A7 7 0 0 1 18.5 6L20 11M4 13l1.5 5A7 7 0 0 0 17.9 15"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+      <symbol id="i-update" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-5"/></symbol>
+      <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 6v12M8 8h6a4 4 0 0 0 4-4v2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.6 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12M6 9h12M6 15h12"/><path d="M6 9a3 3 0 1 1 3-3M18 9a3 3 0 1 0-3-3M6 15a3 3 0 1 0 3 3M18 15a3 3 0 1 1-3 3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM7 3h10v4M8 11h8M8 15h5"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="brand-copy"><strong>SkillMesh</strong><span>Local skill control</span></div>
+        </div>
+
+        <button class="quick-open" id="quickOpenButton" type="button">
+          <svg><use href="#i-search"></use></svg><span>快速打开</span><kbd>⌘K</kbd>
+        </button>
+
+        <nav class="nav-groups">
+          <div class="nav-group">
+            <p>LIBRARY</p>
+            <button class="nav-item is-active" data-page="skills" type="button"><svg><use href="#i-book"></use></svg><span>Skills</span><b id="navSkillCount">8</b></button>
+            <button class="nav-item" data-page="sources" type="button"><svg><use href="#i-source"></use></svg><span>Sources</span><b>4</b></button>
+          </div>
+          <div class="nav-group">
+            <p>WORKSPACE</p>
+            <button class="nav-item" data-page="agents" type="button"><svg><use href="#i-agent"></use></svg><span>Agents</span><b>3</b></button>
+            <button class="nav-item" data-page="directories" type="button"><svg><use href="#i-folder"></use></svg><span>Directories</span><b>4</b></button>
+            <button class="nav-item" data-page="profiles" type="button"><svg><use href="#i-layers"></use></svg><span>Profiles</span><b>3</b></button>
+          </div>
+          <div class="nav-group">
+            <p>OPERATIONS</p>
+            <button class="nav-item" data-page="activity" type="button"><svg><use href="#i-activity"></use></svg><span>Activity</span><i class="unread-dot" aria-label="有新活动"></i></button>
+          </div>
+          <div class="nav-group">
+            <p>SETTINGS</p>
+            <button class="nav-item" data-page="settings" type="button"><svg><use href="#i-settings"></use></svg><span>Settings</span></button>
+          </div>
+        </nav>
+
+        <footer class="sidebar-footer">
+          <div class="local-health"><span class="health-dot"></span><strong>Local Agents</strong><span>3/3</span></div>
+          <p>4 roots · 刚刚完成扫描</p>
+          <div class="agent-orbs" aria-label="已发现 Agent">
+            <span class="agent-orb agent-ck" title="Claude-Kimi">CK</span>
+            <span class="agent-orb agent-cx" title="Codex">CX</span>
+            <span class="agent-orb agent-cl" title="Claude Code">CL</span>
+            <button type="button" aria-label="查看全部 Agent">+1</button>
+          </div>
+        </footer>
+      </aside>
+
+      <main class="main-workspace" id="mainContent" tabindex="-1">
+        <header class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow" id="pageEyebrow">LIBRARY / LOCAL</div>
+            <h1 id="pageTitle">Skills</h1>
+            <p id="pageSubtitle">8 个逻辑 Skill，分布在 4 个目录并服务于 3 个 Agent</p>
+          </div>
+          <div class="header-actions" id="pageActions" aria-label="页面操作"></div>
+        </header>
+
+        <div class="page-scroll">
+          <section class="page-panel is-active" data-page-panel="skills" aria-labelledby="pageTitle">
+            <div class="surface skills-surface">
+              <div class="view-bar">
+                <div class="segmented-control" role="group" aria-label="Skills 视图">
+                  <button class="is-active" type="button" data-view="list">技能列表</button>
+                  <button type="button" data-view="directory">按目录</button>
+                  <button type="button" data-view="agent">按 Agent</button>
+                </div>
+                <span class="last-scan"><svg><use href="#i-clock"></use></svg>上次扫描：刚刚</span>
+              </div>
+
+              <div class="status-tabs" role="tablist" aria-label="Skill 状态">
+                <button class="is-active" role="tab" aria-selected="true" data-status="all">全部 <b id="countAll">8</b></button>
+                <button role="tab" aria-selected="false" data-status="updates">可更新 <b id="countUpdates">2</b></button>
+                <button role="tab" aria-selected="false" data-status="conflict">冲突 <b id="countConflicts">1</b></button>
+                <button role="tab" aria-selected="false" data-status="disabled">已停用 <b id="countDisabled">1</b></button>
+              </div>
+
+              <div class="toolbar" id="standardToolbar">
+                <label class="search-field" for="skillSearch"><svg><use href="#i-search"></use></svg><input id="skillSearch" type="search" placeholder="搜索名称、描述、标签或路径…" autocomplete="off"/><kbd>/</kbd></label>
+                <button class="button secondary" id="filterButton" type="button"><svg><use href="#i-filter"></use></svg>筛选<span class="filter-count" id="filterCount" hidden>0</span></button>
+                <button class="button secondary" id="checkUpdatesButton" type="button"><svg><use href="#i-update"></use></svg>检查更新</button>
+              </div>
+
+              <div class="bulk-toolbar" id="bulkToolbar" hidden>
+                <div><strong id="selectedCount">0</strong> 个 Skill 已选择<button type="button" class="text-button" id="clearSelection">清除</button></div>
+                <div><button class="button secondary compact" data-bulk-action="assign" type="button">分配到…</button><button class="button secondary compact" data-bulk-action="update" type="button">检查更新</button><button class="button secondary compact danger-text" data-bulk-action="disable" type="button">停用</button></div>
+              </div>
+
+              <div class="active-filters" id="activeFilters" hidden aria-label="已启用筛选"></div>
+
+              <div class="catalog-summary">
+                <span>8 个逻辑 Skill · 13 个物理位置 · 4 个目录 · 3 个 Agent</span>
+                <button type="button" class="text-button" data-status-shortcut="conflict">1 个冲突需要处理</button>
+              </div>
+
+              <div class="skills-table" role="table" aria-label="Skill 列表">
+                <div class="table-row table-head" role="row">
+                  <div role="columnheader"><label class="check-wrap" title="选择全部可见 Skill"><input id="selectAll" type="checkbox"/><span></span></label></div>
+                  <div role="columnheader">Skill</div>
+                  <div role="columnheader" class="source-column">来源</div>
+                  <div role="columnheader">生效路径</div>
+                  <div role="columnheader">状态</div>
+                  <div role="columnheader"><span class="sr-only">操作</span></div>
+                </div>
+                <div id="skillRows" role="rowgroup"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="sources" aria-labelledby="pageTitle">
+            <div class="metric-grid three">
+              <article class="metric-card"><span>已连接来源</span><strong>4</strong><small>3 Git · 1 local</small></article>
+              <article class="metric-card"><span>固定版本</span><strong>7</strong><small>可复现 revision</small></article>
+              <article class="metric-card"><span>待检查</span><strong>2</strong><small>超过 24 小时</small></article>
+            </div>
+            <div class="surface content-surface">
+              <div class="section-title"><div><h2>来源仓库</h2><p>来源只决定内容从哪里来，不直接决定 Agent 使用哪个副本。</p></div><button class="button secondary compact" data-action="refresh-sources" type="button"><svg><use href="#i-refresh"></use></svg>刷新</button></div>
+              <div class="simple-list source-list">
+                <button class="list-card" type="button"><span class="list-icon"><svg><use href="#i-git"></use></svg></span><span><strong>team/agent-skills</strong><small>ssh://git.example.com/team/agent-skills · main</small></span><span><b class="state-label success">已信任</b><small>5 Skills · 刚刚</small></span><svg><use href="#i-chevron"></use></svg></button>
+                <button class="list-card" type="button"><span class="list-icon"><svg><use href="#i-git"></use></svg></span><span><strong>openai/skills</strong><small>https://github.com/openai/skills · pinned</small></span><span><b class="state-label neutral">公开来源</b><small>2 Skills · 3 小时前</small></span><svg><use href="#i-chevron"></use></svg></button>
+                <button class="list-card" type="button"><span class="list-icon"><svg><use href="#i-folder"></use></svg></span><span><strong>Personal lab</strong><small>~/Developer/my-skills · external</small></span><span><b class="state-label warn">本地漂移</b><small>1 Skill · 未监控</small></span><svg><use href="#i-chevron"></use></svg></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="agents" aria-labelledby="pageTitle">
+            <div class="metric-grid four">
+              <article class="metric-card"><span>已发现</span><strong>3</strong><small>全部可用</small></article>
+              <article class="metric-card"><span>生效 Skills</span><strong>18</strong><small>去重后 8 个</small></article>
+              <article class="metric-card"><span>解析明确</span><strong>94%</strong><small>1 个 ambiguous</small></article>
+              <article class="metric-card"><span>健康检查</span><strong class="metric-good">通过</strong><small>刚刚</small></article>
+            </div>
+            <div class="split-panels">
+              <div class="surface agent-list-panel">
+                <div class="section-title compact-title"><div><h2>Agent 实例</h2><p>选择实例查看其真实解析顺序。</p></div></div>
+                <button class="agent-card is-active" type="button" data-agent-select="claude-kimi"><span class="agent-orb agent-ck">CK</span><span><strong>Claude-Kimi</strong><small>claude-kimi · 可用</small></span><b>7 Skills</b></button>
+                <button class="agent-card" type="button" data-agent-select="codex"><span class="agent-orb agent-cx">CX</span><span><strong>Codex</strong><small>codex · 可用</small></span><b>6 Skills</b></button>
+                <button class="agent-card" type="button" data-agent-select="claude"><span class="agent-orb agent-cl">CL</span><span><strong>Claude Code</strong><small>claude · 可用</small></span><b>5 Skills</b></button>
+              </div>
+              <div class="surface agent-detail" id="agentDetail"></div>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="directories" aria-labelledby="pageTitle">
+            <div class="notice-banner"><svg><use href="#i-eye"></use></svg><div><strong>目录顺序决定部分 Agent 的解析结果</strong><span>调整只会先生成预演，不会立即移动文件。</span></div><button type="button" class="text-button" data-action="preview-order">预览顺序影响</button></div>
+            <div class="surface content-surface">
+              <div class="section-title"><div><h2>Directory roots</h2><p>优先级越小越先解析；外部目录默认只读。</p></div><span class="legend"><i class="health-dot"></i>监听正常</span></div>
+              <ol class="directory-stack">
+                <li><span class="drag-handle" aria-hidden="true">⠿</span><b class="priority-number">1</b><span class="list-icon blue"><svg><use href="#i-folder"></use></svg></span><span><strong>Managed library</strong><small>~/.skillmesh/library · managed · 5 Skills</small></span><span class="dir-policy"><b>读写</b><small>实时监听</small></span><label class="switch"><input type="checkbox" checked aria-label="监听 Managed library"/><span></span></label></li>
+                <li><span class="drag-handle" aria-hidden="true">⠿</span><b class="priority-number">2</b><span class="list-icon violet"><svg><use href="#i-folder"></use></svg></span><span><strong>Claude-Kimi native</strong><small>~/.claude/skills · agent-native · 7 Skills</small></span><span class="dir-policy"><b>读写</b><small>实时监听</small></span><label class="switch"><input type="checkbox" checked aria-label="监听 Claude-Kimi native"/><span></span></label></li>
+                <li><span class="drag-handle" aria-hidden="true">⠿</span><b class="priority-number">3</b><span class="list-icon cyan"><svg><use href="#i-folder"></use></svg></span><span><strong>Codex native</strong><small>~/.codex/skills · agent-native · 6 Skills</small></span><span class="dir-policy"><b>读写</b><small>实时监听</small></span><label class="switch"><input type="checkbox" checked aria-label="监听 Codex native"/><span></span></label></li>
+                <li><span class="drag-handle" aria-hidden="true">⠿</span><b class="priority-number">4</b><span class="list-icon amber"><svg><use href="#i-folder"></use></svg></span><span><strong>Personal lab</strong><small>~/Developer/my-skills · external · 2 Skills</small></span><span class="dir-policy"><b>只读</b><small>监控关闭</small></span><label class="switch"><input type="checkbox" aria-label="监听 Personal lab"/><span></span></label></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="profiles" aria-labelledby="pageTitle">
+            <div class="profile-grid">
+              <article class="profile-card featured"><div class="profile-top"><span class="profile-icon"><svg><use href="#i-layers"></use></svg></span><b class="state-label success">已应用</b></div><h2>Daily development</h2><p>Claude-Kimi + Codex 的日常开发组合，使用团队托管版本。</p><div class="profile-route"><span>2 Agents</span><i></i><span>2 Roots</span><i></i><span>6 Skills</span></div><footer><small>与期望状态一致</small><button type="button" class="button secondary compact" data-profile="daily">查看</button></footer></article>
+              <article class="profile-card"><div class="profile-top"><span class="profile-icon"><svg><use href="#i-layers"></use></svg></span><b class="state-label warn">3 项差异</b></div><h2>Design lab</h2><p>页面与图像设计实验环境，允许 Personal lab 覆盖。</p><div class="profile-route"><span>1 Agent</span><i></i><span>3 Roots</span><i></i><span>4 Skills</span></div><footer><small>预演后可应用</small><button type="button" class="button primary compact" data-profile="design">应用…</button></footer></article>
+              <article class="profile-card"><div class="profile-top"><span class="profile-icon"><svg><use href="#i-layers"></use></svg></span><b class="state-label neutral">未应用</b></div><h2>Safe review</h2><p>只读代码审查环境，禁用本地修改与自动更新。</p><div class="profile-route"><span>2 Agents</span><i></i><span>1 Root</span><i></i><span>3 Skills</span></div><footer><small>最后应用于 3 天前</small><button type="button" class="button secondary compact" data-profile="safe">预览</button></footer></article>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="activity" aria-labelledby="pageTitle">
+            <div class="surface content-surface activity-surface">
+              <div class="section-title"><div><h2>操作记录</h2><p>扫描、计划、写入和回滚都以一个 Operation 聚合。</p></div><button type="button" class="button secondary compact" data-action="export-log">导出日志</button></div>
+              <div class="timeline">
+                <article><span class="timeline-icon success"><svg><use href="#i-check"></use></svg></span><div><header><strong>本地目录扫描完成</strong><time>刚刚</time></header><p>4 roots · 8 logical Skills · 1 conflict · 耗时 1.8s</p><button type="button" class="text-button">查看扫描结果</button></div></article>
+                <article><span class="timeline-icon success"><svg><use href="#i-link"></use></svg></span><div><header><strong>应用 Daily development</strong><time>今天 19:42</time></header><p>创建 2 个链接，更新 1 个索引；plan <code>7d12a4</code></p><button type="button" class="text-button">查看 5 个步骤</button></div></article>
+                <article><span class="timeline-icon warn"><svg><use href="#i-alert"></use></svg></span><div><header><strong>更新部分完成</strong><time>昨天 16:08</time></header><p>skill-creator 已更新；frontend-design 因本地漂移跳过。</p><button type="button" class="text-button">查看证据与补偿</button></div></article>
+                <article><span class="timeline-icon neutral"><svg><use href="#i-backup"></use></svg></span><div><header><strong>已创建回滚点</strong><time>昨天 16:07</time></header><p>snapshot <code>snap_019fa8</code> · 1.4 MB · 保留 30 天</p><button type="button" class="text-button">管理回滚点</button></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="settings" aria-labelledby="pageTitle">
+            <div class="settings-grid">
+              <article class="surface settings-card"><header><span class="settings-icon"><svg><use href="#i-shield"></use></svg></span><div><h2>安全</h2><p>限制扫描和写入范围</p></div></header><label><span><strong>写入前始终显示计划</strong><small>包括目标路径与 effective result</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label><label><span><strong>阻止未信任 hooks</strong><small>Skill 内容仅作为数据读取</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label></article>
+              <article class="surface settings-card"><header><span class="settings-icon"><svg><use href="#i-git"></use></svg></span><div><h2>Git</h2><p>使用系统凭据与 SSH 配置</p></div></header><label><span><strong>后台检查更新</strong><small>每 24 小时，不自动写入</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label><label><span><strong>固定 commit</strong><small>Profile 导出使用不可变 revision</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label></article>
+              <article class="surface settings-card"><header><span class="settings-icon"><svg><use href="#i-eye"></use></svg></span><div><h2>监控</h2><p>文件事件仅触发重新扫描</p></div></header><label><span><strong>实时目录监听</strong><small>事件合并窗口 500ms</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label><label><span><strong>每日完整校验</strong><small>修复 watcher 漏事件</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label></article>
+              <article class="surface settings-card"><header><span class="settings-icon"><svg><use href="#i-backup"></use></svg></span><div><h2>备份</h2><p>写入失败时可恢复</p></div></header><label><span><strong>自动回滚点</strong><small>保留最近 20 次或 30 天</small></span><span class="switch"><input type="checkbox" checked/><span></span></span></label><button type="button" class="button secondary full" data-action="manage-backups">管理 4 个回滚点</button></article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="inspector" id="skillInspector" aria-label="Skill 详情" aria-hidden="true">
+        <div id="inspectorContent"></div>
+      </aside>
+    </div>
+
+    <div class="mobile-scrim" id="mobileScrim" hidden></div>
+
+    <dialog class="modal" id="importDialog" aria-labelledby="importTitle">
+      <form method="dialog" id="importForm">
+        <header><div><span class="modal-kicker">ADD SOURCE</span><h2 id="importTitle">导入 Skills</h2><p>先预检来源和内容，再选择目标 Agent。</p></div><button class="icon-button" type="button" data-close-dialog="importDialog" aria-label="关闭"><svg><use href="#i-x"></use></svg></button></header>
+        <div class="modal-body">
+          <div class="source-type" role="group" aria-label="来源类型"><button class="is-active" type="button" data-import-type="git"><svg><use href="#i-git"></use></svg>Git URL</button><button type="button" data-import-type="local"><svg><use href="#i-folder"></use></svg>本地目录</button><button type="button" data-import-type="archive"><svg><use href="#i-backup"></use></svg>压缩包</button></div>
+          <label class="field-label" for="sourceInput">来源地址</label>
+          <div class="input-with-icon"><svg><use href="#i-link"></use></svg><input id="sourceInput" name="source" value="https://github.com/openai/skills" required/></div>
+          <div class="preflight-note"><svg><use href="#i-shield"></use></svg><div><strong>导入前会执行安全预检</strong><span>检查路径越界、manifest、文件数量、来源信任和已有冲突。</span></div></div>
+        </div>
+        <footer><button class="button secondary" type="button" data-close-dialog="importDialog">取消</button><button class="button primary" id="importNextButton" value="default"><span>预检来源</span><svg><use href="#i-chevron"></use></svg></button></footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal small-modal" id="filterDialog" aria-labelledby="filterTitle">
+      <form method="dialog" id="filterForm">
+        <header><div><span class="modal-kicker">FILTERS</span><h2 id="filterTitle">筛选 Skills</h2></div><button class="icon-button" type="button" data-close-dialog="filterDialog" aria-label="关闭"><svg><use href="#i-x"></use></svg></button></header>
+        <div class="modal-body filter-body">
+          <fieldset><legend>来源</legend><label><input type="checkbox" name="source" value="git"/>Git</label><label><input type="checkbox" name="source" value="local"/>本地目录</label></fieldset>
+          <fieldset><legend>Agent</legend><label><input type="checkbox" name="agent" value="claude-kimi"/>Claude-Kimi</label><label><input type="checkbox" name="agent" value="codex"/>Codex</label><label><input type="checkbox" name="agent" value="claude"/>Claude Code</label></fieldset>
+        </div>
+        <footer><button class="button ghost" type="button" id="resetFilters">重置</button><span></span><button class="button secondary" type="button" data-close-dialog="filterDialog">取消</button><button class="button primary" value="default">应用筛选</button></footer>
+      </form>
+    </dialog>
+
+    <dialog class="command-dialog" id="commandDialog" aria-labelledby="commandTitle">
+      <div class="command-search"><svg><use href="#i-search"></use></svg><input id="commandInput" aria-labelledby="commandTitle" placeholder="搜索页面、Skill 或操作…" autocomplete="off"/><kbd>Esc</kbd></div>
+      <h2 class="sr-only" id="commandTitle">快速打开</h2>
+      <div class="command-results" id="commandResults">
+        <p>建议</p>
+        <button type="button" data-command="navigate:skills"><span class="command-icon"><svg><use href="#i-book"></use></svg></span><span><strong>打开 Skills</strong><small>查看全部逻辑资产</small></span><kbd>↵</kbd></button>
+        <button type="button" data-command="action:scan"><span class="command-icon"><svg><use href="#i-scan"></use></svg></span><span><strong>扫描本地目录</strong><small>只读发现新增与变化</small></span></button>
+        <button type="button" data-command="action:import"><span class="command-icon"><svg><use href="#i-plus"></use></svg></span><span><strong>导入来源</strong><small>Git、本地目录或压缩包</small></span></button>
+        <button type="button" data-command="navigate:agents"><span class="command-icon"><svg><use href="#i-agent"></use></svg></span><span><strong>打开 Agents</strong><small>查看解析规则与健康状态</small></span></button>
+      </div>
+      <footer><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></footer>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
