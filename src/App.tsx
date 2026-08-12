@@ -623,14 +623,14 @@ function App() {
         <aside className="sidebar" aria-label="主导航">
           <div
             className={`window-controls ${runtimeMode === "desktop" ? "is-native" : ""}`}
-            data-tauri-drag-region
+            data-tauri-drag-region="deep"
             aria-hidden="true"
           >
             <i />
             <i />
             <i />
           </div>
-          <div className="brand">
+          <div className="brand" data-tauri-drag-region="deep">
             <div className="brand-mark" aria-hidden="true">
               <span />
               <span />
@@ -702,7 +702,7 @@ function App() {
         </aside>
 
         <main className="main-workspace" id="mainContent" tabIndex={-1}>
-          <header className="page-header" data-tauri-drag-region>
+          <header className="page-header" data-tauri-drag-region="deep">
             <div className="page-heading">
               <div className="eyebrow">{meta.eyebrow}</div>
               <h1>{meta.title}</h1>
